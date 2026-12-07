@@ -257,7 +257,8 @@ namespace IPA.Injector
             {
                 var level = UnityLogRedirector.LogTypeToLevel(type);
                 UnityLogProvider.UnityLogger.Log(level, $"{condition}");
-                UnityLogProvider.UnityLogger.Log(level, $"{stackTrace}");
+                if (!string.IsNullOrWhiteSpace(stackTrace))
+                    UnityLogProvider.UnityLogger.Log(level, stackTrace.TrimEnd());
             };
 
             StdoutInterceptor.EnsureHarmonyLogging();
